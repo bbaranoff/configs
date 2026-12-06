@@ -3,10 +3,12 @@ Type: multiselect
 Choices: osmocom, mobile, asterisk, profile, prompt, console, info, srsran
 Default: osmocom, mobile, asterisk, profile
 Description: Configuration sets to install:
- Each selected set is copied to its place. A file already there and
- different is kept beside as FILE.avant-configs.
+ Each selected set is installed at its place, the Osmocom, mobile and PBX
+ files rendered with their default values (MCC 001, MNC 01...). At install a
+ file already there is kept, unless it is the stock file of an Osmocom or
+ Asterisk package: that one is replaced, kept beside as FILE.avant-configs.
  .
-  osmocom   Osmocom network templates    /etc/osmocom
+  osmocom   the Osmocom network          /etc/osmocom
   mobile    the OsmocomBB mobile         ~/.osmocom/bb/mobile.cfg
   asterisk  the PBX                      /etc/asterisk
   profile   aliases, gnuarm, wg          /etc/profile.d
