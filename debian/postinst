@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+. /usr/share/debconf/confmodule
+case "$1" in
+    configure|reconfigure)
+        db_get osmo-banc-configs/sets || true
+        SETS="$(echo "$RET" | tr -d ,)"
+        db_stop || true
+        if [ -n "$SETS" ]; then /opt/GSM/configs/install_configs $SETS >&2 || true; fi ;;
+esac
+#DEBHELPER#

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+. /usr/share/debconf/confmodule
+db_input high osmo-banc-configs/sets || true
+db_go || true

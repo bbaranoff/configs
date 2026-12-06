@@ -9,7 +9,12 @@ Rules-Requires-Root: no
 
 Package: osmo-banc-configs
 Architecture: all
-Depends: ${misc:Depends}
-Description: Desktop and system settings of the GSM bench
- Shell prompt, conky panel, console font, encrypted home, boot themes,
- wallpapers, and the 4G configurations (Open5GS, srsRAN).
+Depends: ${misc:Depends}, debconf (>= 0.5) | debconf-2.0, osmo-banc-operator, osmo-banc-pbx
+Description: The configurations of the GSM bench, installed at their places
+ install_configs copies the selected configuration sets where the programs
+ read them: the Osmocom templates (/etc/osmocom), the mobile
+ (~/.osmocom/bb/mobile.cfg), the PBX (/etc/asterisk), the profile scripts
+ (/etc/profile.d), the shell prompt, the console font, the information page,
+ srsRAN. The choice is asked at install; dpkg-reconfigure osmo-banc-configs
+ changes it. Also holds the desktop sets read in place: conky, plymouth,
+ wallpapers, Open5GS.

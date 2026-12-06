@@ -1,0 +1,18 @@
+Template: osmo-banc-configs/sets
+Type: multiselect
+Choices: osmocom, mobile, asterisk, profile, prompt, console, info, srsran
+Default: osmocom, mobile, asterisk, profile
+Description: Configuration sets to install:
+ Each selected set is copied to its place. A file already there and
+ different is kept beside as FILE.avant-configs.
+ .
+  osmocom   Osmocom network templates    /etc/osmocom
+  mobile    the OsmocomBB mobile         ~/.osmocom/bb/mobile.cfg
+  asterisk  the PBX                      /etc/asterisk
+  profile   aliases, gnuarm, wg          /etc/profile.d
+  prompt    shell prompt                 /etc/osmo-invite.bash
+  console   console font                 /usr/local/share/osmo-operator
+  info      information page             /usr/share/osmo-operator
+  srsran    srsRAN eNB and UE            ~/.config/srsran
+ .
+ Change it later with: dpkg-reconfigure osmo-banc-configs
