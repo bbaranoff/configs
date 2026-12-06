@@ -1,0 +1,15 @@
+Source: osmo-banc-configs
+Section: misc
+Priority: optional
+Maintainer: bbaranoff <bastienbaranoff@hotmail.fr>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/bbaranoff/configs
+Rules-Requires-Root: no
+
+Package: osmo-banc-configs
+Architecture: all
+Depends: ${misc:Depends}
+Description: Desktop and system settings of the GSM bench
+ Shell prompt, conky panel, console font, encrypted home, boot themes,
+ wallpapers, and the 4G configurations (Open5GS, srsRAN).
