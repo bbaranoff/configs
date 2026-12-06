@@ -20,10 +20,26 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dpkg-dev debhelper
       - name: make deb
         run: make deb
-      - name: Install it (the package stands alone)
+      # osmo-banc-configs depends on osmo-banc-operator and osmo-banc-pbx: built here from their repositories
+      - uses: actions/checkout@v4
+        with: { repository: bbaranoff/operator, path: _deps/operator }
+      - uses: actions/checkout@v4
+        with: { repository: bbaranoff/pbx, path: _deps/pbx }
+      - name: Its dependencies (operator, pbx)
         run: |
-          sudo apt-get install -y ./dist/osmo-banc-configs_*.deb
+          make -C _deps/operator deb
+          make -C _deps/pbx deb
+      - name: Install it, the configurations rendered at their places
+        run: |
+          sudo apt-get install -y ./dist/osmo-banc-configs_*.deb ./_deps/operator/dist/*.deb ./_deps/pbx/dist/*.deb
           dpkg -L osmo-banc-configs | head -20
+          configs
+          # installed at install, every variable at its default value: no raw template left
+          sudo test -s /etc/osmocom/osmo-bsc.cfg
+          sudo test -s /etc/asterisk/pjsip.conf
+          sudo test -s /root/.osmocom/bb/mobile.cfg
+          if sudo grep -rlE '__[A-Z0-9_]+__' /etc/osmocom /etc/asterisk/pjsip.conf /etc/asterisk/extensions.conf /root/.osmocom/bb/mobile.cfg; then echo "raw templates installed"; exit 1; fi
+          sudo grep -n 'network country code\|mobile network code' /etc/osmocom/osmo-bsc.cfg
       - uses: actions/upload-artifact@v4
         with:
           name: osmo-banc-configs
